@@ -141,7 +141,7 @@ O [roteiro de prevenção SQL](PREVENCAO_SQL.md) detalha as hipóteses, os três
 11. Há histórico completo de eventos e logs de importação? A janela de sete dias não é suficiente, por si só, para reconstruir um total histórico pago.
 12. Quem resolve a quarentena, recebe alertas e autoriza uma correção financeira ou cadastral? Como serão feitas revisão e reversão da carga?
 
-## Critérios para iniciar a implementação
+## Estado da implementação e limites
 
 Há evidência suficiente para desenvolver leitores, validações e relatórios sem inventar dados. As regras dependentes de confirmação devem permanecer configuradas/documentadas como hipóteses ou resultar em pendência explícita.
 
