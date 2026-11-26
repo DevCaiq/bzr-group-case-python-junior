@@ -37,17 +37,20 @@ def ler_entradas(pasta: Path) -> tuple[dict, dict]:
         texto = raw.decode(encoding, errors='strict')
         registros = []
         if separador:
-            leitor = csv.DictReader(io.StringIO(texto, newline=''), delimiter=separador, strict=True)
-            if leitor.fieldnames != colunas:
+            leitor = csv.reader(io.StringIO(texto, newline=''), delimiter=separador, strict=True)
+            if next(leitor, None) != colunas:
                 raise ValueError(f'{nome}: cabeçalho incompatível com o perfil esperado.')
             while True:
                 linha = leitor.line_num + 1
                 try:
-                    row = next(leitor)
+                    valores = next(leitor)
                 except StopIteration:
                     break
-                if None in row or any(valor is None for valor in row.values()):
+                if not valores:
+                    continue
+                if len(valores) != len(colunas):
                     raise ValueError(f'{nome}:{linha}: quantidade de colunas inválida.')
+                row = dict(zip(colunas, valores))
                 registros.append({'origem': {'arquivo': nome, 'linha': linha, 'indice': len(registros)+1},
                                   'original': row})
         else:

@@ -41,4 +41,4 @@ As seis apresentações correspondem ao conjunto dos seis processos dos CSVs. As
 
 O manifesto `docs/entradas.sha256.json` registra os hashes dos oito arquivos de entrada. O primeiro commit preserva suas versões originais. Para comparar, usar o comando do README. Ler CSVs explicitamente como texto preserva zeros à esquerda; abrir e salvar no Excel não faz parte da investigação.
 
-As pastas `.tmp-pdf-tools/`, `.venv/` e a futura `saidas/` ficam fora do Git. Nenhuma base limpa foi gerada nesta etapa.
+As pastas `.tmp-pdf-tools/`, `.venv/` e `saidas/` ficam fora do Git. Este inventário registra as entradas originais; a primeira implementação já permite gerar resultados auditáveis em `saidas/`, sem editar essas entradas.

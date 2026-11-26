@@ -93,3 +93,11 @@ class LimpezaTests(unittest.TestCase):
         (self.dados / 'tribunal.csv').write_text('numero_processo;ente_devedor\n123;abc', encoding='cp1252')
         with self.assertRaises(ValueError):
             limpeza.limpar(self.dados)
+
+    def test_origem_csv_apos_linha_vazia_e_campo_multilinha(self):
+        (self.dados / 'tribunal.csv').write_text(
+            'numero_processo;ente_devedor;valor_face\n\n'
+            '0012345-10.2019.8.26.0053;"Município de\nSão Paulo";45.000,00\n'
+            '0023456-21.2020.8.26.0053;Estado;30.000,00\n', encoding='cp1252')
+        entradas, _ = arquivos.ler_entradas(self.dados)
+        self.assertEqual([r['origem']['linha'] for r in entradas['tribunal']], [3, 5])

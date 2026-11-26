@@ -141,4 +141,6 @@ Não gerar um saldo definitivo que esconda eventos financeiros pendentes. Se a p
 
 ## Critérios para iniciar a implementação
 
-Há evidência suficiente para desenvolver leitores, validações e relatórios sem inventar dados. As regras dependentes de confirmação devem permanecer configuradas/documentadas como hipóteses ou resultar em pendência explícita. A limpeza ainda precisará de testes para valores brasileiros, preservação de zeros, duplicatas, versões, estornos, eventos inválidos, cobertura e fronteira de prazo/fuso. Não há implementação, base limpa, teste de integração ou SQL de migração concluído nesta etapa.
+Há evidência suficiente para desenvolver leitores, validações e relatórios sem inventar dados. As regras dependentes de confirmação devem permanecer configuradas/documentadas como hipóteses ou resultar em pendência explícita.
+
+Na primeira implementação, os leitores e a CLI geram uma base auditável com campos conflitantes nulos e eventos pendentes separados dos aceitos. Os testes cobrem valores brasileiros, zeros, duplicatas, versões, estornos, eventos inválidos, cobertura, corte de prazo, fuso pendente, reexecução e integridade. Dos 13 registros de eventos, seis são aceitos, seis ficam pendentes e uma cópia idêntica é descartada logicamente; o subtotal parcial aceito é R$ 23.700,50. Isso não resolve um saldo histórico ou líquido nem autoriza carga em produção. O SQL de prevenção e a validação em banco continuam fora desta primeira implementação.
