@@ -117,11 +117,13 @@ Além disso, `dados/apresentacoes.json:16` contém `2025-04-02T23:30:00-03:00` (
 
 Não gerar um saldo definitivo que esconda eventos financeiros pendentes. Se a próxima implementação produzir subtotais dos eventos aceitos, deverá identificá-los como parciais e informar a cobertura e os bloqueios por processo. A igualdade entre duas execuções com as mesmas entradas deve ser verificável; datas de execução não devem afetar o conteúdo de negócio.
 
-## Prevenção proposta — ainda sem implementação
+## Prevenção proposta
+
+O [roteiro de prevenção SQL](PREVENCAO_SQL.md) detalha as hipóteses, os três scripts de diagnóstico/alteração, o saneamento prévio do legado e os testes executados. As mudanças foram validadas em PostgreSQL embarcado descartável, sem aplicação em servidor externo. O importador Python continua local, sem persistência no banco.
 
 - **Processo:** preservar anexos brutos, registrar lote/hash/recebimento e remover a edição manual dos originais; conciliar com mesma data de corte e escopo; encaminhar pendências a uma fila com responsável.
 - **Importador:** validação explícita, idempotência por identidade e versão confirmadas, transação que evite estados parciais, relatório de aceitos/repetidos/rejeitados/pendentes e alerta de falhas. Reexecução e chegada fora de ordem precisam ser testadas.
-- **Banco:** representação canônica do processo, identidade do evento segundo seu escopo real, versão de origem, histórico e vínculo de lote. Avaliar campos de apresentação e regras de consistência. Antes de unicidade, reconciliar duplicatas existentes sem descartar histórico. O SQL será uma entrega da fase de prevenção; não foi escrito nem aplicado nesta investigação.
+- **Banco:** representação canônica do processo, identidade do evento segundo seu escopo real, versão de origem, histórico e vínculo de lote. O SQL em `sql/` propõe campos de apresentação, auditoria e consistência. Antes de unicidade, reconciliar duplicatas existentes sem descartar histórico. A chave `(fonte, evento_id)` é uma hipótese explícita que exige confirmação antes da fase de restrições.
 - **Contrato:** versionar leiautes e documentar codificação, separadores, decimais, datas, fusos, estornos, correções e completude das listas. Monitorar divergências entre contrato e entradas reais.
 
 ## Perguntas antes de produção
@@ -143,4 +145,4 @@ Não gerar um saldo definitivo que esconda eventos financeiros pendentes. Se a p
 
 Há evidência suficiente para desenvolver leitores, validações e relatórios sem inventar dados. As regras dependentes de confirmação devem permanecer configuradas/documentadas como hipóteses ou resultar em pendência explícita.
 
-Na primeira implementação, os leitores e a CLI geram uma base auditável com campos conflitantes nulos e eventos pendentes separados dos aceitos. Os testes cobrem valores brasileiros, zeros, duplicatas, versões, estornos, eventos inválidos, cobertura, corte de prazo, fuso pendente, reexecução e integridade. Dos 13 registros de eventos, seis são aceitos, seis ficam pendentes e uma cópia idêntica é descartada logicamente; o subtotal parcial aceito é R$ 23.700,50. Isso não resolve um saldo histórico ou líquido nem autoriza carga em produção. O SQL de prevenção e a validação em banco continuam fora desta primeira implementação.
+Na primeira implementação, os leitores e a CLI geram uma base auditável com campos conflitantes nulos e eventos pendentes separados dos aceitos. Os testes cobrem valores brasileiros, zeros, duplicatas, versões, estornos, eventos inválidos, cobertura, corte de prazo, fuso pendente, reexecução e integridade. Dos 13 registros de eventos, seis são aceitos, seis ficam pendentes e uma cópia idêntica é descartada logicamente; o subtotal parcial aceito é R$ 23.700,50. Isso não resolve um saldo histórico ou líquido nem autoriza carga em produção. A entrega SQL complementar foi validada em ambiente embarcado; integração com o importador, regras ainda pendentes e homologação no banco real continuam fora da implementação local.

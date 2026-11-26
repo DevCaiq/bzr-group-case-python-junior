@@ -5,10 +5,11 @@ Requisitos: [ENUNCIADO.md](ENUNCIADO.md).
 
 ## Estado atual
 
-Diagnóstico inicial e primeira versão da limpeza implementados. Propostas SQL e validação com a operação ainda são próximas etapas.
+Diagnóstico, primeira versão da limpeza e propostas SQL de prevenção concluídos. A validação das hipóteses com a operação e a homologação em banco real continuam pendentes.
 
 - [Inventário e integridade das entradas](docs/INVENTARIO.md)
 - [Diagnóstico, regras propostas, prevenção e dúvidas](docs/DIAGNOSTICO.md)
+- [Proposta SQL e roteiro de saneamento do legado](docs/PREVENCAO_SQL.md)
 
 Os arquivos em `dados/`, o esquema SQL e os enunciados são entradas originais e não devem ser editados. As saídas são gravadas em `saidas/`, fora do versionamento.
 
@@ -53,6 +54,6 @@ Execute os comandos na raiz do repositório. A verificação deve informar `Arqu
 
 ## Uso de IA e conferência
 
-Foi utilizado Codex para inspecionar as entradas, elaborar o diagnóstico e implementar a limpeza e seus testes. A conferência incluiu leitura dos arquivos, referências de linhas, cálculos com `Decimal`, testes de regras e integração pela CLI, comparação dos bytes de duas execuções e hashes SHA-256 dos originais. As expectativas dos testes usam casos e valores conferidos independentemente, incluindo R$ 23.700,50 como subtotal parcial dos eventos aceitos. As hipóteses de versão de evento, autoridade das fontes e fuso continuam explicitamente pendentes. Não houve carga nem teste em um banco real.
+Foi utilizado Codex para inspecionar as entradas, elaborar o diagnóstico, implementar a limpeza e propor o SQL de prevenção. A conferência incluiu leitura dos arquivos, referências de linhas, cálculos com `Decimal`, testes de regras e integração pela CLI, comparação dos bytes de duas execuções e hashes SHA-256 dos originais. As expectativas dos testes usam casos e valores conferidos independentemente, incluindo R$ 23.700,50 como subtotal parcial dos eventos aceitos. O SQL foi executado em PostgreSQL embarcado descartável via PGlite, incluindo rejeição de duplicatas e bloqueio de migração com legado incompleto; o roteiro está na documentação de prevenção. As hipóteses de versão de evento, autoridade das fontes e fuso continuam explicitamente pendentes. Não houve carga em servidor externo ou produção.
 
 O PDF foi renderizado com ferramentas temporárias locais, excluídas pelo `.gitignore`; elas não são dependências do projeto. O diagnóstico usa o enunciado e os dados fornecidos, sem validação jurídica externa.
