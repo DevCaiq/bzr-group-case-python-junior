@@ -1,0 +1,22 @@
+# Ferramentas temporárias de leitura do PDF
+.tmp-pdf-tools/
+
+# Ambiente e caches Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Saídas reproduzíveis da futura limpeza
+saidas/
+
+# Configurações locais e credenciais
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
