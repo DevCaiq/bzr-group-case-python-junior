@@ -1,0 +1,9 @@
+# Código e documentação novos usam LF em qualquer plataforma.
+* text=auto eol=lf
+
+# Evidências originais: checkout sem conversão, inclusive com autocrlf=true.
+/ENUNCIADO.md -text
+/DOCUMENTACAO_TRIBUNAL.md -text
+/schema.sql -text
+/case.pdf -text
+/dados/** -text
